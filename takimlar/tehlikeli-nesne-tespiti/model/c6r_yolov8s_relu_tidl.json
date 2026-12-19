@@ -1,0 +1,25 @@
+{
+  "nc": 4,
+  "reg_max": 16,
+  "imgsz": 640,
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "input_name": "images",
+  "output_names": [
+    "box_s8",
+    "cls_s8",
+    "box_s16",
+    "cls_s16",
+    "box_s32",
+    "cls_s32"
+  ],
+  "names": [
+    "firearm",
+    "knife",
+    "axe",
+    "baseball_bat"
+  ]
+}

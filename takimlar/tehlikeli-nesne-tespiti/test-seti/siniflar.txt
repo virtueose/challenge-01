@@ -1,0 +1,4 @@
+firearm
+knife
+axe
+baseball_bat

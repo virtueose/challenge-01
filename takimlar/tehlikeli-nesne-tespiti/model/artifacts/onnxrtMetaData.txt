@@ -1,0 +1,7 @@
+numGraphNodes=165
+0:subGraphName=subgraph_0
+0:numInputs=1
+0:numOutputs=6
+0:inputIdx=0
+0:inDataNames=images
+0:outDataNames=cls_s8,box_s8,cls_s16,box_s16,cls_s32,box_s32
