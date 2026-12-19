@@ -145,7 +145,7 @@ Tüm çıktılar takım tarafından kartta denenerek doğrulandı.
 
 - **Takım:** tehlikeli-nesne-tespiti
 - **Takım Kaptanı:** virtueose
-- **Üyeler:** virtueose ve ikinci üye (GitHub kullanıcı adı teslimden önce eklenecek)
+- **Üyeler:** virtueose, Synhlmq
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:**
