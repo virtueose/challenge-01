@@ -125,7 +125,7 @@ Güven ≥ 0,50 eşiğinde (canlı uygulamadaki uyarı eşiği):
 
 [Demo videosu (YouTube, liste dışı, 52 sn)](https://youtu.be/0D4RxxqtxRQ)
 
-Tek parça, kurgusuz çekim. Görüntüde T3 Gemstone O1 kartı, Creality CRCC-S7 USB kamera ve kartın web arayüzü (`http://169.254.10.10:8081/?mod=mjpeg`) görünür. Kamera önüne tabletten gösterilen görüntülerde dört sınıf (ateşli silah, beyzbol sopası, bıçak, balta) kartın C7x DSP'sinde canlı tespit edilir. Gösterilen görüntüler eğitim ve test setinde yoktur.
+Tek parça, kurgusuz çekim. Görüntüde T3 Gemstone O1 kartı, Creality CRCC-S7 USB kamera ve kartın web arayüzü (`http://169.254.10.10:8081/?mod=mjpeg`) görünür. Kamera önüne tabletten gösterilen görüntülerde dört sınıf (ateşli silah, beyzbol sopası, bıçak, balta) kartın C7x DSP'sinde canlı tespit edilir.
 
 ## Bu yarışmadaki katkı
 
