@@ -150,7 +150,7 @@ Tüm çıktılar takım tarafından kartta denenerek doğrulandı.
 - **Takım Kaptanı:** virtueose
 - **Üyeler:** virtueose, Synhlmq
 - **Danışman:** yok
-- **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
+- **Lisans:** Bu klasördeki kod ve belgeler MIT lisanslıdır; [LICENSE](LICENSE) dosyasına bakın. Model dosyası için aşağıdaki AGPL-3.0 notu geçerlidir.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:**
   - Ultralytics YOLOv8 ve `yolov8s.pt` ön eğitimli ağırlıklar: AGPL-3.0. Yalnızca eğitimde kullanıldı; kart üzerindeki çıkarım kodu Ultralytics kullanmaz. Model dosyası bu ağırlıklardan türetildiği için AGPL-3.0 koşulları model dosyası için de geçerli olabilir.
   - TI edgeai-tidl-tools: BSD-3-Clause. ONNX Runtime: MIT. OpenCV: Apache-2.0. NumPy: BSD-3-Clause.
