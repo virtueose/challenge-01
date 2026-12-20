@@ -37,11 +37,11 @@ Kurulum tamamlandıktan sonra uygulama internet bağlantısı olmadan çalışma
 # requirements.txt ve apt.txt bu yüzden boştur.
 
 # Uygulamayı çalıştırma (USB kamera; görüntü http://<kart-ip>:8090/ adresinde)
-cd takimlar/tehlikeli-nesne-tespiti
+cd takimlar/kou-edge
 sudo python3 src/canli_tespit.py --kamera /dev/video0
 
 # test-seti/ ile değerlendirme (repo kök dizininden; degerlendir.sh'ı çalıştırır)
-sudo python3 olcum/calistir.py --takim tehlikeli-nesne-tespiti
+sudo python3 olcum/calistir.py --takim kou-edge
 ```
 
 Notlar:
@@ -74,7 +74,7 @@ Notlar:
 
 ## Sonuçlar
 
-`sudo python3 olcum/calistir.py --takim tehlikeli-nesne-tespiti` ile T3 Gemstone O1 kartında, C7x/MMA üzerinde, `test-seti/`'nin 186 görselinde elde edilen sonuçlar (`sonuc.json`, durum `basarili`):
+`sudo python3 olcum/calistir.py --takim kou-edge` ile T3 Gemstone O1 kartında, C7x/MMA üzerinde, `test-seti/`'nin 186 görselinde elde edilen sonuçlar (`sonuc.json`, durum `basarili`):
 
 | | Değer |
 |---|---|
@@ -146,7 +146,7 @@ Tüm çıktılar takım tarafından kartta denenerek doğrulandı.
 
 ## Takım ve lisans
 
-- **Takım:** tehlikeli-nesne-tespiti
+- **Takım:** KOU Edge (klasör: `kou-edge`; Kocaeli Üniversitesi, Elektronik ve Haberleşme Mühendisliği)
 - **Takım Kaptanı:** virtueose
 - **Üyeler:** virtueose, Synhlmq
 - **Danışman:** yok
