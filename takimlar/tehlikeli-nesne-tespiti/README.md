@@ -74,33 +74,34 @@ Notlar:
 
 ## Sonuçlar
 
-`olcum/calistir.py` ile `test-seti/` üzerinde elde edilen sonuçlar (`sonuc.json`):
+`sudo python3 olcum/calistir.py --takim tehlikeli-nesne-tespiti` ile T3 Gemstone O1 kartında, C7x/MMA üzerinde, `test-seti/`'nin 186 görselinde elde edilen sonuçlar (`sonuc.json`, durum `basarili`):
 
 | | Değer |
 |---|---|
-| mAP@0.5 (INT8, TIDL) | 0,695 |
-| FPS | kartta C7x ile yeniden ölçülecek |
-| Gecikme ortalama / p95 (ms) | kartta C7x ile yeniden ölçülecek |
+| mAP@0.5 (INT8, TIDL, kart C7x) | 0,700 |
+| FPS (uçtan uca: okuma + ön işleme + çıkarım + son işleme) | 19,5 |
+| Gecikme ortalama / p95 (ms, uçtan uca) | 51,4 / 62,5 |
+| Model çıkarımı ortalama / p95 (ms, yalnız C7x) | 35,5 / 36,3 |
 
 Ölçümlerin nerede yapıldığı:
 
-- **0,695:** `src/degerlendir.py`, derlenmiş INT8 TIDL modeliyle TI'ın PC emülasyonunda (edgeai-tidl-tools `AM67A_11_00_06_00`) 186 görselin tamamında çalıştırıldı.
-- **C7x hızı:** Aynı model ve aynı TIDL dosyaları, kartta canlı servis olarak çalışırken (aynı anda 1080p HEVC yayın açıkken) C7x model çıkarımı görsel başına ~36–39 ms, uçtan uca ~17 tespit/sn ölçüldü.
-- **`olcum/calistir.py` sonucu:** Tam değerlendirme kartta C7x ile çalıştırılıp tablo güncellenecek. Değerlendirme düzeneği (`calistir.py`: internetsiz ad alanı, sanal ortam, `sonuc.json` doğrulaması) kartta denendi ve `basarili` sonucunu verdi (5 görsellik deneme).
+- **Kart (C7x):** `olcum/calistir.py` internetsiz ad alanında, sanal ortamda tam 186 görselle çalıştı; çalışma süresi 17 sn. Ölçüm sırasında kartta başka çıkarım yoktu.
+- **PC emülasyonu:** Aynı INT8 TIDL dosyaları TI'ın PC emülasyonunda (edgeai-tidl-tools `AM67A_11_00_06_00`) mAP@0.5 0,695 verdi; kartla fark 0,005.
+- **Canlı servis:** Kamera yayını (1080p HEVC) açıkken aynı model C7x'te görsel başına ~36–39 ms, uçtan uca ~17 tespit/sn çalışır.
 
-Sınıf bazında ve çalışma eşiğinde (güven ≥ 0,50) sonuçlar, INT8:
+Sınıf bazında sonuçlar, kartta C7x (INT8):
 
 | Sınıf | AP@0.5 |
 |---|---|
-| Ateşli silah | 0,807 |
+| Ateşli silah | 0,805 |
 | Bıçak | 0,656 |
 | Balta | 0,757 |
-| Beyzbol sopası | 0,558 (test setinde yalnızca 8 görsel, 11 nesne) |
+| Beyzbol sopası | 0,583 (test setinde yalnızca 8 görsel, 11 nesne) |
 
 Güven ≥ 0,50 eşiğinde (canlı uygulamadaki uyarı eşiği):
 
-- Kesinlik: 0,856
-- Geri çağırma: 0,594
+- Kesinlik: 0,855
+- Geri çağırma: 0,590
 - Nesnesiz görüntülerde yanlış alarm: 0/3
 
 **Hızlandırıcılı ve yalnız CPU çalışmanın karşılaştırması:**
@@ -108,15 +109,15 @@ Güven ≥ 0,50 eşiğinde (canlı uygulamadaki uyarı eşiği):
 | Çalışma | mAP@0.5 | Model çıkarımı (görsel başına) |
 |---|---|---|
 | FP32 ONNX, ONNX Runtime CPU (PC, aynı değerlendirme kodu) | 0,698 | — |
-| INT8 TIDL (C7x emülasyonu) | 0,695 | — |
+| INT8 TIDL (C7x emülasyonu, PC) | 0,695 | — |
 | Kart, yalnız CPU (Cortex-A53, 1 iş parçacığı, FP32) | — | ~8.900 ms |
-| Kart, C7x/MMA (INT8 TIDL) | — | ~36–39 ms |
+| Kart, C7x/MMA (INT8 TIDL) | 0,700 | 35,5 ms (p95 36,3 ms) |
 
-- **Doğruluk farkı:** INT8 nicemleme mAP@0.5'i yalnızca 0,003 düşürdü. Bunun nedenleri:
+- **Doğruluk farkı:** INT8 nicemleme mAP@0.5'i değiştirmedi (FP32 0,698, kartta INT8 0,700). Bunun nedenleri:
   - Tüm aktivasyonlar ReLU'dur; ReLU konvolüsyona kaynaşır ve INT8'de neredeyse kayıpsızdır. İlk denediğimiz SiLU→HardSiLU yaması ise arka plan skorlarını şişiriyordu.
   - Kalibrasyon seti 4 sınıfa dengeli dağıtıldı (sınıf başına 16 görsel).
   - Modelin tamamı tek alt grafik olarak C7x'te çalışır; CPU'ya geri dönen ara katman yoktur.
-- **Hız farkı:** C7x'te model çıkarımı, tek çekirdekli CPU'ya göre yaklaşık 230 kat daha hızlıdır.
+- **Hız farkı:** C7x'te model çıkarımı, tek çekirdekli CPU'ya göre yaklaşık 250 kat daha hızlıdır.
 - **Kart CPU'sunun dört çekirdeğiyle ölçüm:** Kart CPU'sunda dört çekirdekle uzun süre FP32 çalıştırmak kartı aşırı yükledi; canlı yayın açıkken yapılan bir denemede kart kendiliğinden yeniden başladı. CPU ölçümü bu yüzden tek iş parçacığıyla yapıldı.
 - **Değerlendirme yöntemi:** Aynı model ve test seti Ultralytics'in kendi `val` aracıyla (FP32, PC) 0,669 verir. Fark değerlendirme yönteminden gelir; Ultralytics görüntüleri dikdörtgen gruplar hâlinde ölçekler. Bu README'deki tüm karşılaştırmalar aynı kodla (`src/degerlendir.py`) yapılmıştır.
 
